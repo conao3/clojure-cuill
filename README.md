@@ -1,4 +1,12 @@
-# cuill
+<p align="center"><img src="docs/assets/banner.png" alt="cuill: A terminal text editor inspired by Emacs, written in Clojure" width="880"></p>
+
+<p align="center"><strong>A terminal text editor inspired by Emacs, written in Clojure</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/clojure-cuill" alt="License"></a> <a href="https://github.com/conao3/clojure-cuill/stargazers"><img src="https://img.shields.io/github/stars/conao3/clojure-cuill?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>cuill</h1>
 
 A terminal-based text editor inspired by Emacs, written in Clojure.
 
