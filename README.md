@@ -28,6 +28,10 @@ Run the editor:
 clj -M -m cuill.core
 ```
 
+<img src="images/editor.png" width="836" alt="cuill drawing Hello, then Yello in yellow on blue, in a terminal">
+
+The current build draws this demo text and exits. The screenshot was taken in the foot terminal.
+
 ## Project Status
 
 This project is in early development. Contributions and feedback are welcome.
