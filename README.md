@@ -36,6 +36,12 @@ Run the editor:
 clj -M -m cuill.core
 ```
 
+On NixOS, which has no `/bin/stty`, pass the path to `stty`:
+
+```bash
+clj -J-Dcom.googlecode.lanterna.terminal.UnixTerminal.sttyCommand=/run/current-system/sw/bin/stty -M -m cuill.core
+```
+
 <img src="images/editor.png" width="836" alt="cuill drawing Hello, then Yello in yellow on blue, in a terminal">
 
 The current build draws this demo text and exits. The screenshot was taken in the foot terminal.
