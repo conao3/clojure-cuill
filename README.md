@@ -1,18 +1,14 @@
-<p align="center"><img src="docs/assets/banner.png" alt="cuill: A terminal text editor experiment in Clojure, so far only a Lanterna demo" width="880"></p>
+<h1 align="center">cuill</h1>
 
-<p align="center"><strong>A terminal text editor experiment in Clojure, so far only a Lanterna demo</strong></p>
+<p align="center"><strong>A terminal text editor experiment in Clojure</strong></p>
 
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/clojure-cuill" alt="License"></a> <a href="https://github.com/conao3/clojure-cuill/stargazers"><img src="https://img.shields.io/github/stars/conao3/clojure-cuill?style=flat" alt="GitHub stars"></a></p>
 
 <p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
 
-<h1>cuill</h1>
-
-A terminal-based text editor inspired by Emacs, written in Clojure.
-
 ## Overview
 
-cuill is an experimental text editor that aims to bring the extensibility and power of Emacs to the Clojure ecosystem. Built on top of [Lanterna](https://github.com/mabe02/lanterna), it provides a cross-platform terminal UI experience.
+cuill is an Emacs-inspired text editor experiment built on [Lanterna](https://github.com/mabe02/lanterna). It includes the original terminal demo and an optional scratch buffer for trying basic editing.
 
 ## Requirements
 
@@ -30,7 +26,7 @@ cd clojure-cuill
 
 ## Usage
 
-Run the editor:
+Run the original demo. It draws two strings and exits after about six seconds:
 
 ```bash
 clj -M -m cuill.core
@@ -44,7 +40,36 @@ clj -J-Dcom.googlecode.lanterna.terminal.UnixTerminal.sttyCommand=/run/current-s
 
 <img src="images/editor.png" width="836" alt="cuill drawing Hello, then Yello in yellow on blue, in a terminal">
 
-The current build draws this demo text and exits. The screenshot was taken in the foot terminal.
+The screenshot shows the demo in the foot terminal.
+
+### Scratch editor
+
+Open an empty, temporary buffer. On NixOS, use the same JVM option as above
+and append `--edit` to the command.
+
+```bash
+clj -M -m cuill.core --edit
+```
+
+- Type to insert text, and use Enter to split a line.
+- Use the arrow keys to move and Home or End to jump within a line. The view
+  scrolls to follow the cursor and redraws when the terminal resizes.
+- Backspace and Delete remove characters or join neighboring lines at a line boundary.
+- Press Ctrl-X or Esc to quit. The buffer is discarded; the editor does not open or save files.
+
+The scratch buffer supports printable characters that arrive as single key events
+(e.g. ASCII and common accented and CJK characters), not combining marks or
+characters outside the Basic Multilingual Plane. Character widths depend on the
+terminal. Run `clj -M -m cuill.core --help` for CLI help without opening a terminal.
+
+## Development
+
+```bash
+clojure -M:test
+```
+
+The tests use Lanterna's virtual terminal. Once dependencies are cached, no
+display, interactive terminal, or network is needed.
 
 ## Project Status
 
