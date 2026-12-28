@@ -26,6 +26,6 @@ jobs:
           java-version: '21'
       - uses: DeLaGuardo/setup-clojure@13.8.0
         with:
-          cli: '1.12.8.1686'
+          cli: '1.12.8.1691'
       - name: Test
         run: clojure -M:test
