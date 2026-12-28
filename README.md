@@ -5,7 +5,7 @@
 
 Building terminal UIs in Clojure often starts with wiring up raw terminal mode, cursor movement, and viewport scrolling from scratch. `cuill` is a Lanterna-based terminal text editor experiment in Clojure that demonstrates a minimal scratch-buffer editor loop and an automated terminal demo.
 
-[images/editor.png]
+![Editor](images/editor.png)
 
 ## Quick Start
 
